@@ -1,0 +1,2490 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AREFXON AI STUDIO | طراحی وب و توسعه نرم‌افزار</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="description" content="AREFXON AI STUDIO؛ طراحی وب‌سایت مدرن، برنامه‌نویسی و توسعه محصولات دیجیتال با تمرکز بر کیفیت و تجربه کاربری.">
+<meta property="og:title" content="AREFXON AI STUDIO">
+<meta property="og:description" content="طراحی وب‌سایت، برنامه‌نویسی و توسعه محصولات دیجیتال">
+<meta property="og:image" content="favicon.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#050816">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --blue: #40d5ff;
+    --purple: #8863ff;
+    --bg: #060a16;
+    --card: rgba(20,32,56,.72);
+    --muted: #aab9d0;
+}
+
+body {
+    font-family: Tahoma, sans-serif;
+    background: var(--bg);
+    color: white;
+    overflow-x: hidden;
+    line-height: 1.9;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 550px;
+    height: 550px;
+    border-radius: 50%;
+    background: #1559ff;
+    filter: blur(180px);
+    opacity: .18;
+    top: -180px;
+    right: -150px;
+    pointer-events: none;
+    animation: glow 9s ease-in-out infinite alternate;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: #803aff;
+    filter: blur(180px);
+    opacity: .14;
+    bottom: -180px;
+    left: -150px;
+    pointer-events: none;
+    animation: glow 11s ease-in-out infinite alternate-reverse;
+    z-index: -1;
+}
+
+@keyframes glow {
+    from { transform: translate(0,0) scale(1); }
+    to { transform: translate(80px,60px) scale(1.3); }
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(6,10,22,.78);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(90,160,255,.13);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--blue);
+    letter-spacing: 1px;
+    text-shadow: 0 0 20px #40d5ff55;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #dce8ff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--blue);
+    text-shadow: 0 0 15px var(--blue);
+}
+
+.hero {
+    min-height: 690px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 90px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 900px;
+    animation: heroEnter 1.2s ease both;
+}
+
+@keyframes heroEnter {
+    from {
+        opacity: 0;
+        transform: translateY(45px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tag {
+    display: inline-block;
+    border: 1px solid #40d5ff66;
+    background: #12314b88;
+    color: var(--blue);
+    padding: 8px 22px;
+    border-radius: 50px;
+    font-size: 13px;
+    margin-bottom: 25px;
+    box-shadow: 0 0 30px #40d5ff15;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+.hero h1 {
+    font-size: clamp(35px,6vw,68px);
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg,#40d5ff,#a18aff,#40d5ff);
+    background-size: 200%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: gradient 4s linear infinite;
+}
+
+@keyframes gradient {
+    to { background-position: 200% center; }
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 680px;
+    margin: 0 auto 35px;
+}
+
+.btn {
+    display: inline-block;
+    background: linear-gradient(110deg,var(--blue),var(--purple));
+    padding: 14px 30px;
+    border-radius: 12px;
+    color: #06101d;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: .35s;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:hover {
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 12px 35px #399cff55;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--blue);
+    color: var(--blue);
+    margin-right: 10px;
+}
+
+section {
+    padding: 90px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+    color: var(--blue);
+    margin-bottom: 12px;
+}
+
+.section-title p {
+    color: var(--muted);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(225px,1fr));
+    gap: 24px;
+}
+
+.card {
+    background: linear-gradient(145deg,rgba(27,44,74,.8),rgba(12,20,37,.85));
+    border: 1px solid #344c6d77;
+    border-radius: 20px;
+    padding: 32px 25px;
+    backdrop-filter: blur(15px);
+    transition: transform .4s,border-color .4s,box-shadow .4s;
+    transform-style: preserve-3d;
+}
+
+.card:hover {
+    transform: translateY(-12px) rotateX(3deg);
+    border-color: var(--blue);
+    box-shadow: 0 15px 45px #278dff20;
+}
+
+.icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+    display: inline-block;
+    transition: transform .4s;
+}
+
+.card:hover .icon {
+    transform: scale(1.2) rotate(8deg);
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    color: white;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.projects {
+    background: rgba(11,19,35,.65);
+}
+
+.project {
+    background: var(--card);
+    border: 1px solid #334968;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: .4s;
+}
+
+.project:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px #258bff25;
+    border-color: var(--blue);
+}
+
+.project-image {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    background: linear-gradient(135deg,#174b72,#47317b);
+    transition: .4s;
+}
+
+.project:hover .project-image {
+    transform: scale(1.04);
+}
+
+.project-info {
+    padding: 23px;
+}
+
+.project-info h3 {
+    color: var(--blue);
+    margin-bottom: 10px;
+}
+
+.project-info p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.about {
+    text-align: center;
+    max-width: 850px;
+    margin: auto;
+    color: var(--muted);
+}
+
+.contact {
+    background: rgba(11,19,35,.65);
+}
+
+.contact-form {
+    max-width: 650px;
+    margin: auto;
+    background: rgba(20,32,56,.8);
+    border: 1px solid #354b70;
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(15px);
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 17px;
+    background: #081326;
+    border: 1px solid #354966;
+    border-radius: 10px;
+    color: white;
+    font-family: inherit;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 15px #40d5ff22;
+}
+
+.contact-form button {
+    width: 100%;
+}
+
+#formMessage {
+    text-align: center;
+    margin-top: 15px;
+    color: var(--blue);
+}
+
+footer {
+    background: #040711;
+    padding: 30px;
+    text-align: center;
+    color: #91a4c1;
+    font-size: 13px;
+}
+
+/* Scroll animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition: opacity .8s ease,transform .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width:700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 13px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 560px;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    .btn-outline {
+        margin: 12px 0 0;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+.animated-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background: #050816;
+}
+
+#particles {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+}
+
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .35;
+    animation: orbFloat 12s ease-in-out infinite alternate;
+}
+
+.orb-one {
+    width: 380px;
+    height: 380px;
+    background: #0066ff;
+    top: -120px;
+    left: -100px;
+}
+
+.orb-two {
+    width: 420px;
+    height: 420px;
+    background: #7900ff;
+    right: -150px;
+    top: 30%;
+    animation-delay: -4s;
+}
+
+.orb-three {
+    width: 300px;
+    height: 300px;
+    background: #00d9ff;
+    bottom: -130px;
+    left: 35%;
+    animation-delay: -7s;
+}
+
+.grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(#ffffff08 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+@keyframes orbFloat {
+    from {
+        transform: translate3d(-30px, -20px, 0) scale(.9);
+    }
+    to {
+        transform: translate3d(60px, 50px, 0) scale(1.2);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .glow-orb {
+        animation: none;
+    }
+}
+
+.service-card,
+.project-card {
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transition:
+        transform .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+    border: 1px solid rgba(0, 200, 255, .15);
+    background: rgba(15, 25, 55, .55);
+    backdrop-filter: blur(18px);
+}
+
+.service-card:hover,
+.project-card:hover {
+    border-color: rgba(0, 200, 255, .65);
+    box-shadow:
+        0 15px 45px rgba(0, 150, 255, .18),
+        0 0 25px rgba(100, 0, 255, .15);
+}
+
+.service-card::before,
+.project-card::before {
+    content: "";
+    position: absolute;
+    inset: -100%;
+    background: linear-gradient(
+        120deg,
+        transparent 40%,
+        rgba(0, 200, 255, .13),
+        transparent 60%
+    );
+    transform: translateX(-100%);
+    transition: transform .8s ease;
+    pointer-events: none;
+}
+
+.service-card:hover::before,
+.project-card:hover::before {
+    transform: translateX(100%);
+}
+
+.service-card > *,
+.project-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .service-card,
+    .project-card {
+        transition: none;
+    }
+}
+
+
+/* Professional typography */
+body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    line-height: 1.8;
+    letter-spacing: 0;
+}
+
+h1 {
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    max-width: 850px;
+}
+
+h2 {
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+    line-height: 1.3;
+    letter-spacing: -.7px;
+}
+
+h3 {
+    font-size: 1.2rem;
+    line-height: 1.5;
+}
+
+p {
+    font-size: .96rem;
+    line-height: 1.9;
+    color: #aebbd2;
+}
+
+section {
+    padding-top: 85px;
+    padding-bottom: 85px;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin-inline: auto;
+}
+
+.service-card,
+.project-card {
+    border-radius: 20px;
+    padding: 26px;
+}
+
+.service-card h3,
+.project-card h3 {
+    margin-bottom: 12px;
+}
+
+.service-card p,
+.project-card p {
+    font-size: .9rem;
+}
+
+nav a {
+    font-size: .9rem;
+    transition: color .25s ease;
+}
+
+nav a:hover {
+    color: #42d9ff;
+}
+
+button,
+.btn {
+    font-size: .92rem;
+    border-radius: 12px;
+    padding: 13px 23px;
+}
+
+@media (max-width: 600px) {
+    section {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    h1 {
+        letter-spacing: -.7px;
+    }
+
+    .service-card,
+    .project-card {
+        padding: 21px;
+    }
+}
+
+
+.why-us {
+    position: relative;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 48px;
+}
+
+.section-tag {
+    display: inline-block;
+    color: #43d9ff;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    margin-bottom: 14px;
+}
+
+.section-heading p {
+    font-size: .92rem;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.why-card {
+    position: relative;
+    padding: 28px 22px;
+    border-radius: 20px;
+    background: rgba(15, 25, 55, .55);
+    border: 1px solid rgba(80, 190, 255, .16);
+    backdrop-filter: blur(15px);
+    transition: .35s ease;
+}
+
+.why-card:hover {
+    transform: translateY(-9px);
+    border-color: #27c9ff;
+    box-shadow: 0 15px 40px #008cff20;
+}
+
+.why-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #00bfff18;
+    color: #46d9ff;
+    font-size: 25px;
+    margin-bottom: 22px;
+}
+
+.why-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+}
+
+.why-card p {
+    font-size: .86rem;
+    line-height: 1.9;
+}
+
+@media(max-width: 850px) {
+    .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 500px) {
+    .why-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.portfolio-card {
+    overflow: hidden;
+    border-radius: 22px;
+    background: rgba(15, 25, 55, .65);
+    border: 1px solid rgba(80, 190, 255, .16);
+    transition: .4s ease;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-10px);
+    border-color: #31cfff;
+    box-shadow: 0 18px 45px #008cff25;
+}
+
+.portfolio-image {
+    height: 220px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #10264b, #26104c);
+}
+
+.app-preview {
+    background: radial-gradient(circle at center, #075b83, #10142e 75%);
+}
+
+.mockup {
+    width: 120px;
+    height: 175px;
+    padding: 18px 12px;
+    border-radius: 17px;
+    background: #101b35;
+    border: 2px solid #54d9ff;
+    box-shadow: 0 0 35px #00c8ff55;
+    transform: rotate(-5deg);
+}
+
+.mockup-top {
+    height: 12px;
+    width: 55%;
+    border-radius: 5px;
+    background: #36d5ff;
+    margin-bottom: 15px;
+}
+
+.mockup-line {
+    height: 6px;
+    background: #49658b;
+    border-radius: 5px;
+    margin-bottom: 9px;
+}
+
+.mockup-line.short {
+    width: 60%;
+}
+
+.mockup-box {
+    height: 32px;
+    margin-top: 10px;
+    border-radius: 7px;
+    background: linear-gradient(90deg, #1766a8, #593d9c);
+}
+
+.web-preview {
+    background: radial-gradient(circle, #273c79, #111329);
+}
+
+.web-window {
+    width: 75%;
+    height: 145px;
+    padding: 12px;
+    border-radius: 12px;
+    background: #111a31;
+    border: 1px solid #738bff66;
+    box-shadow: 0 0 35px #6555ff44;
+}
+
+.window-dots {
+    color: #43d9ff;
+    font-size: 9px;
+}
+
+.window-title {
+    width: 65%;
+    height: 12px;
+    margin: 18px auto;
+    border-radius: 5px;
+    background: #4a9cff;
+}
+
+.window-content {
+    height: 55px;
+    border-radius: 7px;
+    background: linear-gradient(120deg, #164f88, #492e83);
+}
+
+.ai-preview {
+    background: radial-gradient(circle, #184d72, #16102f);
+}
+
+.ai-circle {
+    width: 105px;
+    height: 105px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 35px;
+    font-weight: 800;
+    border: 2px solid #56dfff;
+    box-shadow: 0 0 20px #00cfff, 0 0 65px #713cff88;
+    animation: aiPulse 3s ease-in-out infinite;
+}
+
+@keyframes aiPulse {
+    50% {
+        transform: scale(1.09);
+        box-shadow: 0 0 35px #00cfff, 0 0 85px #713cffaa;
+    }
+}
+
+.preview-label {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    font-size: .65rem;
+    color: #fff;
+    letter-spacing: 1.5px;
+    background: #050816bb;
+    padding: 7px 10px;
+    border-radius: 7px;
+}
+
+.portfolio-info {
+    padding: 22px;
+}
+
+.project-type {
+    color: #42d9ff;
+    font-size: .72rem;
+}
+
+.portfolio-info h3 {
+    margin: 10px 0;
+    font-size: 1.1rem;
+}
+
+.portfolio-info p {
+    font-size: .85rem;
+    line-height: 1.9;
+}
+
+.project-status {
+    display: inline-block;
+    margin-top: 13px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    color: #8edfff;
+    background: #00bfff15;
+    font-size: .72rem;
+}
+
+@media(max-width: 850px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.contact-info {
+    padding: 25px;
+}
+
+.contact-label {
+    color: #43d9ff;
+    font-size: .75rem;
+    letter-spacing: 2px;
+}
+
+.contact-info h3 {
+    font-size: 1.8rem;
+    line-height: 1.5;
+    margin: 20px 0;
+}
+
+.contact-info > p {
+    font-size: .92rem;
+    line-height: 2;
+}
+
+.contact-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    color: #d7e8ff;
+    font-size: .9rem;
+}
+
+.contact-feature span {
+    color: #42d9ff;
+    font-size: 1.3rem;
+}
+
+.contact-form {
+    padding: 30px;
+    border-radius: 22px;
+    background: rgba(15, 25, 55, .7);
+    border: 1px solid rgba(80, 190, 255, .2);
+    backdrop-filter: blur(18px);
+}
+
+.contact-form h3 {
+    font-size: 1.25rem;
+    margin-bottom: 25px;
+}
+
+.contact-form label {
+    display: block;
+    margin: 17px 0 8px;
+    color: #d9eaff;
+    font-size: .85rem;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+    width: 100%;
+    padding: 13px;
+    border-radius: 11px;
+    color: #fff;
+    background: #101b35;
+    border: 1px solid #33476b;
+    outline: none;
+    font: inherit;
+    font-size: .88rem;
+}
+
+.contact-form select option {
+    background: #101b35;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    border-color: #35cfff;
+    box-shadow: 0 0 15px #00aaff20;
+}
+
+.contact-submit {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #087bda, #653be0);
+    color: white;
+    font-size: .9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.contact-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px #087bda55;
+}
+
+.contact-submit span {
+    margin-right: 8px;
+}
+
+.form-note {
+    margin-top: 14px;
+    font-size: .73rem !important;
+    text-align: center;
+}
+
+@media(max-width: 750px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-info {
+        padding: 10px;
+    }
+
+    .contact-form {
+        padding: 22px;
+    }
+}
+
+
+.site-footer {
+    position: relative;
+    margin-top: 80px;
+    padding: 65px 0 22px;
+    background: rgba(5, 10, 28, .85);
+    border-top: 1px solid rgba(65, 190, 255, .18);
+    backdrop-filter: blur(20px);
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 35px;
+    padding-bottom: 45px;
+}
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1rem;
+}
+
+.footer-logo > span:last-child {
+    color: #42d9ff;
+}
+
+.logo-symbol {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #087bda, #753cff);
+    box-shadow: 0 0 20px #008cff55;
+}
+
+.footer-brand p {
+    margin-top: 18px;
+    max-width: 260px;
+    font-size: .85rem;
+    line-height: 2;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.footer-links h3 {
+    color: #fff;
+    font-size: .95rem;
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    color: #9eafca;
+    text-decoration: none;
+    font-size: .82rem;
+    transition: .25s;
+}
+
+.footer-links a:hover {
+    color: #42d9ff;
+    transform: translateX(-4px);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 22px;
+    border-top: 1px solid #ffffff12;
+    color: #8797b2;
+    font-size: .75rem;
+}
+
+@media(max-width: 750px) {
+    .footer-main {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 450px) {
+    .footer-main {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #35cfff55;
+    border-radius: 12px;
+    background: #101b35;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.menu-toggle span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    margin: 5px 0;
+    background: #45d9ff;
+    border-radius: 5px;
+    transition: .3s;
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+@media(max-width: 768px) {
+    .menu-toggle {
+        display: block;
+        position: relative;
+        z-index: 1001;
+    }
+
+    .main-nav {
+        position: absolute;
+        top: 75px;
+        left: 5%;
+        right: 5%;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+        padding: 15px;
+        border: 1px solid #35cfff44;
+        border-radius: 18px;
+        background: rgba(8, 15, 38, .97);
+        backdrop-filter: blur(20px);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-12px);
+        transition: .3s ease;
+        z-index: 1000;
+    }
+
+    .main-nav.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .main-nav a {
+        padding: 13px;
+        border-radius: 10px;
+    }
+
+    .main-nav a:hover {
+        background: #00bfff18;
+    }
+}
+
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity .8s ease,
+        transform .8s cubic-bezier(.2,.8,.2,1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: .8s ease;
+}
+
+.reveal-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal-left {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+
+.stats-section {
+    padding: 45px 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    padding: 28px 15px;
+    text-align: center;
+    border-radius: 18px;
+    background: rgba(15, 25, 55, .55);
+    border: 1px solid #35cfff25;
+    transition: .3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    border-color: #35cfff;
+    box-shadow: 0 10px 35px #008cff20;
+}
+
+.stat-number {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: #43d9ff;
+    text-shadow: 0 0 20px #00aaff55;
+    margin-bottom: 8px;
+}
+
+.stat-card span {
+    color: #aebbd2;
+    font-size: .85rem;
+}
+
+@media(max-width: 550px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.logo img {
+    width: 180px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    transition: 0.3s ease;
+}
+
+.logo img:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 12px #00bfff);
+}
+
+@media (max-width: 768px) {
+    .logo img {
+        width: 135px;
+    }
+}
+
+
+.hero {
+    min-height: 720px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    text-align: center;
+    padding: 100px 6%;
+    position: relative;
+    isolation: isolate;
+}
+
+.hero-content {
+    max-width: 850px;
+    z-index: 2;
+}
+
+.hero .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #40d5ff;
+    box-shadow: 0 0 12px #40d5ff;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 75px);
+    line-height: 1.65;
+    margin-bottom: 20px;
+}
+
+.typing-text {
+    display: inline-block;
+    min-width: 250px;
+    background: linear-gradient(90deg, #40d5ff, #a18aff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 18px #40d5ff35);
+}
+
+.hero p {
+    max-width: 680px;
+    margin: 0 auto 30px;
+    font-size: 1rem;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.hero-buttons .btn-outline {
+    margin: 0;
+}
+
+.hero-trust {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 40px;
+    color: #aebbd2;
+    font-size: .82rem;
+}
+
+.hero-decoration {
+    display: none;
+}
+
+@media(max-width: 600px) {
+    .hero {
+        min-height: 600px;
+        padding: 75px 6%;
+    }
+
+    .hero-trust {
+        gap: 12px;
+        font-size: .72rem;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+}
+
+
+/* ===== STATS SECTION ===== */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 40px auto 80px;
+    padding: 0 6%;
+}
+
+.stat-card {
+    position: relative;
+    padding: 35px 20px;
+    text-align: center;
+    background: linear-gradient(
+        145deg,
+        rgba(20, 32, 56, 0.9),
+        rgba(10, 18, 38, 0.8)
+    );
+    border: 1px solid rgba(64, 213, 255, 0.2);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: 0.35s ease;
+}
+
+.stat-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(64, 213, 255, 0.08),
+        transparent
+    );
+    transform: translateX(-100%);
+    transition: 0.6s ease;
+}
+
+.stat-card:hover::before {
+    transform: translateX(100%);
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    border-color: #40d5ff;
+    box-shadow: 0 15px 40px rgba(64, 213, 255, 0.12);
+}
+
+.stat-card h2 {
+    font-size: 42px;
+    color: #40d5ff;
+    margin-bottom: 10px;
+}
+
+.stat-card p {
+    color: #aab9d0;
+    font-size: 14px;
+}
+
+@media (max-width: 650px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ===== PREMIUM SERVICE CARDS ===== */
+
+.card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(64, 213, 255, 0.18);
+    border-radius: 22px;
+    transition: transform 0.35s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(64, 213, 255, 0.12),
+        transparent
+    );
+    transform: translateX(-100%);
+    transition: transform 0.7s ease;
+    pointer-events: none;
+}
+
+.card:hover::before {
+    transform: translateX(100%);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(64, 213, 255, 0.7);
+    box-shadow: 0 18px 45px rgba(0, 170, 255, 0.13);
+}
+
+.card h3 {
+    transition: color 0.3s ease;
+}
+
+.card:hover h3 {
+    color: #40d5ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .card::before,
+    .card h3 {
+        transition: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}
+
+
+/* ===== SERVICE REVEAL ANIMATION ===== */
+
+.services .card {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.services .card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.services .card.visible:hover {
+    transform: translateY(-10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .services .card {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+
+/* ===== PREMIUM PORTFOLIO CARDS ===== */
+
+.portfolio-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(64, 213, 255, 0.18);
+    border-radius: 22px;
+    background: rgba(15, 25, 48, 0.85);
+    transition: transform 0.35s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-10px);
+    border-color: #40d5ff;
+    box-shadow: 0 18px 45px rgba(0, 170, 255, 0.15);
+}
+
+.portfolio-card img {
+    width: 100%;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.portfolio-card:hover img {
+    transform: scale(1.05);
+}
+
+.portfolio-card h3 {
+    transition: color 0.3s ease;
+}
+
+.portfolio-card:hover h3 {
+    color: #40d5ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .portfolio-card,
+    .portfolio-card img,
+    .portfolio-card h3 {
+        transition: none;
+    }
+
+    .portfolio-card:hover,
+    .portfolio-card:hover img {
+        transform: none;
+    }
+}
+
+
+/* ===== PREMIUM ABOUT SECTION ===== */
+
+.about {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.about::before {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    top: 10%;
+    right: -120px;
+    border-radius: 50%;
+    background: rgba(64, 213, 255, 0.09);
+    filter: blur(90px);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.about h2 {
+    background: linear-gradient(90deg, #40d5ff, #a18aff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.about p {
+    line-height: 2;
+    color: #aab9d0;
+}
+
+.about .card {
+    background: rgba(20, 32, 56, 0.55);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(64, 213, 255, 0.18);
+    border-radius: 20px;
+    transition: transform 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.about .card:hover {
+    transform: translateY(-7px);
+    border-color: #40d5ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about .card,
+    .about .card:hover {
+        transition: none;
+        transform: none;
+    }
+}
+
+.contact-email {
+    color: #42d9ff;
+    text-decoration: none;
+    transition: .3s ease;
+}
+
+.contact-email:hover {
+    color: #a18aff;
+    text-shadow: 0 0 12px #42d9ff88;
+}
+
+
+</style>
+</head>
+
+<body>
+
+
+
+
+
+<div class="animated-background">
+    <div class="glow-orb orb-one"></div>
+    <div class="glow-orb orb-two"></div>
+    <div class="glow-orb orb-three"></div>
+    <canvas id="particles"></canvas>
+    <div class="grid-overlay"></div>
+</div>
+
+<header>
+    <div class="logo">
+    <a href="#home">
+        <img src="arefxon-logo.png" alt="AREFXON AI STUDIO">
+    </a>
+</div>
+
+<nav class="main-nav" id="mainNav">
+    <a href="#home">صفحه اصلی</a>
+    <a href="#services">خدمات</a>
+    <a href="#why-us">چرا ما؟</a>
+    <a href="#projects">نمونه‌کارها</a>
+    <a href="#contact">تماس با ما</a>
+        <a href="#about">درباره ما</a>
+</nav>
+
+<button class="menu-toggle"
+        id="menuToggle"
+        aria-label="باز کردن منو"
+        aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
+
+</header>
+
+<main>
+
+
+<section class="hero" id="home">
+    <div class="hero-content">
+
+        <div class="tag">
+            <span class="status-dot"></span>
+            AREFXON AI STUDIO | DIGITAL INNOVATION
+        </div>
+
+        <h1>
+            آینده دیجیتال
+            <br>
+            <span class="typing-text" id="typingText">با ایده‌های شما</span>
+        </h1>
+
+        <p>
+            از طراحی وب‌سایت‌های مدرن تا توسعه اپلیکیشن‌های
+            اندرویدی و راهکارهای هوشمند؛
+            ایده‌هایتان را به محصولات دیجیتال تبدیل کنید.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#contact" class="btn">
+                شروع همکاری <span>↗</span>
+            </a>
+
+            <a href="#projects" class="btn btn-outline">
+                مشاهده نمونه‌کارها
+            </a>
+        </div>
+
+        <div class="hero-trust">
+            <span>✦ طراحی مدرن</span>
+            <span>⚡ توسعه اختصاصی</span>
+            <span>◈ تجربه کاربری</span>
+        </div>
+
+    </div>
+
+    <div class="hero-decoration">
+        <div class="hero-orbit orbit-1"></div>
+        <div class="hero-orbit orbit-2"></div>
+        <div class="hero-core">AX</div>
+    </div>
+</section>
+
+
+<!-- SERVICES SECTION -->
+<section class="services" id="services">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-tag">OUR SERVICES</span>
+            <h2>خدمات AREFXON AI STUDIO</h2>
+            <p>
+                از ایده تا اجرا؛ راهکارهای دیجیتال
+                متناسب با نیاز پروژه شما.
+            </p>
+        </div>
+
+        <div class="cards">
+
+            <article class="card reveal">
+                <div class="icon">🌐</div>
+                <h3>طراحی وب‌سایت</h3>
+                <p>
+                    طراحی و توسعه وب‌سایت‌های مدرن،
+                    واکنش‌گرا و متناسب با هویت کسب‌وکار شما.
+                </p>
+            </article>
+
+            <article class="card reveal">
+                <div class="icon">📱</div>
+                <h3>اپلیکیشن اندروید</h3>
+                <p>
+                    ساخت اپلیکیشن‌های اندرویدی کاربردی
+                    با رابط کاربری زیبا و امکانات اختصاصی.
+                </p>
+            </article>
+
+            <article class="card reveal">
+                <div class="icon">💻</div>
+                <h3>توسعه نرم‌افزار</h3>
+                <p>
+                    طراحی و پیاده‌سازی نرم‌افزارهای
+                    اختصاصی برای ساده‌تر کردن کارها.
+                </p>
+            </article>
+
+            <article class="card reveal">
+                <div class="icon">🤖</div>
+                <h3>راهکارهای هوش مصنوعی</h3>
+                <p>
+                    طراحی ابزارها و راهکارهای هوشمند
+                    برای بهبود فرایندهای دیجیتال.
+                </p>
+            </article>
+
+        </div>
+    </div>
+</section>
+<!-- END SERVICES SECTION -->
+
+
+<section class="portfolio" id="projects">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-tag">OUR PORTFOLIO</span>
+<h2>نمونه طراحی‌ها و پروژه‌های در حال توسعه</h2>
+<p>
+    مجموعه‌ای از طرح‌های شخصی، نمونه‌های نمایشی
+    و ایده‌های در حال توسعه در AREFXON AI STUDIO
+</p>
+        </div>
+
+        <div class="portfolio-grid">
+
+            <article class="portfolio-card">
+                <div class="portfolio-image app-preview">
+                    <div class="mockup">
+                        <div class="mockup-top"></div>
+                        <div class="mockup-line"></div>
+                        <div class="mockup-line short"></div>
+                        <div class="mockup-box"></div>
+                        <div class="mockup-box"></div>
+                    </div>
+                    <span class="preview-label">ANDROID APP</span>
+                </div>
+
+                <div class="portfolio-info">
+                    <span class="project-type">Android Development</span>
+                    <h3>حساب و کتاب کامیون</h3>
+                    <p>
+                        طرح اپلیکیشن مدیریت درآمد،
+                        هزینه‌ها و گزارش مالی رانندگان.
+                    </p>
+                    <span class="project-status">نمونه‌کار در حال توسعه</span>
+                </div>
+            </article>
+
+            <article class="portfolio-card">
+                <div class="portfolio-image web-preview">
+                    <div class="web-window">
+                        <div class="window-dots">● ● ●</div>
+                        <div class="window-title"></div>
+                        <div class="window-content"></div>
+                    </div>
+                    <span class="preview-label">WEB DESIGN</span>
+                </div>
+
+                <div class="portfolio-info">
+                    <span class="project-type">Web Development</span>
+                    <h3>AREFXON AI STUDIO</h3>
+                    <p>
+                        وب‌سایت مدرن معرفی خدمات
+                        طراحی و توسعه نرم‌افزار.
+                    </p>
+                    <span class="project-status">نمونه طراحی شخصی</span>
+                </div>
+            </article>
+
+            <article class="portfolio-card">
+                <div class="portfolio-image ai-preview">
+                    <div class="ai-circle">AI</div>
+                    <span class="preview-label">AI CONCEPT</span>
+                </div>
+
+                <div class="portfolio-info">
+                    <span class="project-type">AI Solutions</span>
+                    <h3>دستیار هوشمند</h3>
+                    <p>
+                        طرح مفهومی یک دستیار دیجیتال
+                        برای کمک به کارهای روزمره.
+                    </p>
+                    <span class="project-status">طرح مفهومی</span>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+
+
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+
+            <div class="stat-card reveal">
+                <div class="stat-number" data-target="4">0</div>
+                <span>حوزه تخصصی</span>
+            </div>
+
+            <div class="stat-card reveal">
+                <div class="stat-number" data-target="3">0</div>
+                <span>نمونه طراحی و مفهوم</span>
+            </div>
+
+            <div class="stat-card reveal">
+                <div class="stat-number" data-target="100" data-suffix="%">0</div>
+                <span>تمرکز بر کیفیت</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+<section class="why-us" id="why-us">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-tag">WHY AREFXON AI</span>
+            <h2>چرا AREFXON AI STUDIO؟</h2>
+            <p>
+                ایده‌های شما می‌توانند به محصولات دیجیتال
+                حرفه‌ای تبدیل شوند.
+            </p>
+        </div>
+
+        <div class="why-grid">
+
+            <div class="why-card">
+                <div class="why-icon">✦</div>
+                <h3>طراحی اختصاصی</h3>
+                <p>
+                    هر پروژه با توجه به نیاز و هویت
+                    اختصاصی شما طراحی می‌شود.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">⚡</div>
+                <h3>توسعه مدرن</h3>
+                <p>
+                    استفاده از فناوری‌های روز برای
+                    ساخت محصولات دیجیتال.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">◈</div>
+                <h3>توجه به جزئیات</h3>
+                <p>
+                    تمرکز بر تجربه کاربری، کیفیت طراحی
+                    و عملکرد مناسب.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">⌘</div>
+                <h3>ارتباط شفاف</h3>
+                <p>
+                    مراحل پروژه، امکانات و زمان‌بندی
+                    به‌صورت شفاف مشخص می‌شوند.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<section id="about">
+    <div class="section-title reveal">
+        <h2>درباره AREFXON AI STUDIO</h2>
+        <p>خلاقیت، فناوری و ساخت ایده‌های دیجیتال</p>
+    </div>
+
+    <div class="about reveal">
+        <p>
+            AREFXON AI STUDIO یک برند مستقل و در حال توسعه
+            در زمینه طراحی وب‌سایت، برنامه‌نویسی و توسعه
+            محصولات دیجیتال است.
+        </p>
+
+        <p>
+            هدف ما تبدیل ایده‌ها به راهکارهایی کاربردی،
+            مدرن و متناسب با نیاز کاربران است.
+            در هر پروژه به طراحی رابط کاربری،
+            تجربه کاربری و کیفیت اجرا توجه می‌کنیم.
+        </p>
+
+        <p>
+            مسیر ما با یادگیری مداوم، خلاقیت و توسعه
+            ایده‌های جدید ادامه پیدا می‌کند.
+        </p>
+    </div>
+</section>
+
+<section class="contact-section" id="contact">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-tag">LET'S WORK TOGETHER</span>
+            <h2>ایده‌ات رو به ما بسپار</h2>
+            <p>
+                درباره پروژه‌ات بگو تا برای شروع همکاری
+                با هم صحبت کنیم.
+            </p>
+        </div>
+
+        <div class="contact-layout">
+
+            <div class="contact-info">
+                <span class="contact-label">AREFXON AI STUDIO</span>
+                <h3>آماده ساختن یک چیز متفاوتی؟</h3>
+
+                <p>
+                    از طراحی وب‌سایت تا توسعه اپلیکیشن،
+                    می‌تونیم برای تبدیل ایده‌ات به محصول
+                    دیجیتال برنامه‌ریزی کنیم.
+                </p>
+
+                <div class="contact-feature">
+                    <span>✦</span>
+                    طراحی متناسب با نیاز پروژه
+                </div>
+
+                <div class="contact-feature">
+                    <span>⚡</span>
+                    بررسی و برنامه‌ریزی پروژه
+                </div>
+
+                <div class="contact-feature">
+                    <span>◈</span>
+                    ارتباط شفاف در طول همکاری
+                </div>
+                <div class="contact-feature">
+                    <span>✉</span>
+                    <a href="mailto:yourstudio@gmail.com" class="contact-email">
+                        ایمیل کاری ما
+                    </a>
+                </div>
+
+            </div>
+
+            <form class="contact-form" id="projectForm">
+
+                <h3>ثبت درخواست پروژه</h3>
+
+                <label for="projectType">نوع پروژه</label>
+                <select id="projectType" required>
+                    <option value="">انتخاب کنید</option>
+                    <option>طراحی وب‌سایت</option>
+                    <option>ساخت اپلیکیشن اندروید</option>
+                    <option>توسعه نرم‌افزار</option>
+                    <option>راهکار هوش مصنوعی</option>
+                    <option>سایر پروژه‌ها</option>
+                </select>
+
+                <label for="projectBudget">بودجه تقریبی</label>
+                <select id="projectBudget" required>
+                    <option value="">انتخاب کنید</option>
+                    <option>نیاز به مشاوره دارم</option>
+                    <option>کمتر از ۵ میلیون تومان</option>
+                    <option>۵ تا ۱۵ میلیون تومان</option>
+                    <option>۱۵ تا ۳۰ میلیون تومان</option>
+                    <option>بیشتر از ۳۰ میلیون تومان</option>
+                </select>
+
+                <label for="projectDescription">
+                    توضیحات پروژه
+                </label>
+
+                <textarea
+                    id="projectDescription"
+                    rows="5"
+                    placeholder="ایده و امکانات موردنظرت رو توضیح بده..."
+                    required
+                ></textarea>
+
+                <button type="submit" class="contact-submit">
+                    ارسال درخواست از طریق ایمیل
+                    <span>↗</span>
+                </button>
+
+                <p class="form-note">
+                    با زدن دکمه، برنامه ایمیل باز می‌شود و می‌توانی پیام را بررسی و ارسال کنی.
+                </p>
+
+            </form>
+        </div>
+    </div>
+</section>
+
+
+
+</main>
+
+
+
+<script>
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let width, height;
+
+function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    particles = Array.from({ length: 75 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: Math.random() * 2 + 0.5,
+        speed: Math.random() * 0.5 + 0.15,
+        alpha: Math.random() * 0.7 + 0.2
+    }));
+}
+
+function animateParticles() {
+    ctx.clearRect(0, 0, width, height);
+
+    particles.forEach(p => {
+        p.y -= p.speed;
+
+        if (p.y < 0) {
+            p.y = height;
+            p.x = Math.random() * width;
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(80, 190, 255, ${p.alpha})`;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = "#00aaff";
+        ctx.fill();
+    });
+
+    ctx.shadowBlur = 0;
+
+    requestAnimationFrame(animateParticles);
+}
+
+window.addEventListener("resize", resizeCanvas);
+
+resizeCanvas();
+animateParticles();
+</script>
+
+<script>
+const cards = document.querySelectorAll(
+    ".service-card, .project-card"
+);
+
+const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
+    cards.forEach(card => {
+        card.addEventListener("mousemove", event => {
+            const rect = card.getBoundingClientRect();
+
+            const x = (event.clientX - rect.left) / rect.width;
+            const y = (event.clientY - rect.top) / rect.height;
+
+            const rotateY = (x - 0.5) * 8;
+            const rotateX = (0.5 - y) * 8;
+
+            card.style.transform =
+                `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+        });
+
+        card.addEventListener("mouseleave", () => {
+            card.style.transform =
+                "perspective(900px) rotateX(0) rotateY(0) translateY(0)";
+        });
+    });
+}
+</script>
+
+
+
+
+<script>
+const projectForm = document.getElementById("projectForm");
+
+projectForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const type = document.getElementById("projectType").value;
+    const budget = document.getElementById("projectBudget").value;
+    const description = document.getElementById("projectDescription").value;
+
+    // Enter your business Gmail address here.
+    const email = "YOUR_EMAIL@gmail.com";
+
+    if (email === "YOUR_EMAIL@gmail.com") {
+        alert("ابتدا ایمیل کاری را در کد وارد کن.");
+        return;
+    }
+
+    const subject = "درخواست پروژه جدید - AREFXON AI STUDIO";
+
+    const body =
+        "سلام، برای ثبت درخواست پروژه پیام می‌دهم.\n\n" +
+        "نوع پروژه: " + type + "\n" +
+        "بودجه: " + budget + "\n" +
+        "توضیحات: " + description;
+
+    const mailto =
+        "mailto:" + email +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+
+    window.location.href = mailto;
+});
+</script>
+
+
+<footer class="site-footer">
+    <div class="container">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+                <a href="#" class="footer-logo">
+                    <span class="logo-symbol">A</span>
+                    AREFXON <span>AI</span> STUDIO
+                </a>
+
+                <p>
+                    ایده‌های دیجیتال، طراحی مدرن
+                    و راهکارهای هوشمند.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h3>دسترسی سریع</h3>
+                <a href="#home">صفحه اصلی</a>
+                <a href="#services">خدمات</a>
+                <a href="#projects">نمونه‌کارها</a>
+                <a href="#contact">تماس با ما</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>خدمات ما</h3>
+                <a href="#services">طراحی وب‌سایت</a>
+                <a href="#services">اپلیکیشن اندروید</a>
+                <a href="#services">توسعه نرم‌افزار</a>
+                <a href="#services">هوش مصنوعی</a>
+            </div>
+
+            <div class="footer-links">
+                <h3>ارتباط با ما</h3>
+                <a href="#contact">ثبت درخواست پروژه</a>
+                <a href="#contact">مشاوره و همکاری</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 AREFXON AI STUDIO</span>
+            <span>طراحی و توسعه با تمرکز بر کیفیت</span>
+        </div>
+
+    </div>
+</footer>
+
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+function closeMenu() {
+    mainNav.classList.remove("open");
+    menuToggle.classList.remove("active");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "باز کردن منو");
+}
+
+menuToggle.addEventListener("click", () => {
+    const isOpen = mainNav.classList.toggle("open");
+
+    menuToggle.classList.toggle("active", isOpen);
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "بستن منو" : "باز کردن منو"
+    );
+});
+
+mainNav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", closeMenu);
+});
+
+window.addEventListener("resize", () => {
+    if (window.innerWidth > 768) {
+        closeMenu();
+    }
+});
+
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+const revealElements = document.querySelectorAll(
+    ".reveal, .reveal-left"
+);
+
+if (reducedMotion) {
+    revealElements.forEach(element => {
+        element.classList.add("visible");
+    });
+} else {
+    const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.15
+    });
+
+    revealElements.forEach(element => {
+        revealObserver.observe(element);
+    });
+}
+
+const statNumbers = document.querySelectorAll(".stat-number");
+
+const statObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+
+        const element = entry.target;
+        const target = Number(element.dataset.target);
+        const suffix = element.dataset.suffix || "";
+
+        if (reducedMotion) {
+            element.textContent = target + suffix;
+        } else {
+            const duration = 1400;
+            const start = performance.now();
+
+            function updateCounter(now) {
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+
+                element.textContent =
+                    Math.floor(target * eased) + suffix;
+
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                }
+            }
+
+            requestAnimationFrame(updateCounter);
+        }
+
+        statObserver.unobserve(element);
+    });
+}, {
+    threshold: 0.5
+});
+
+statNumbers.forEach(element => {
+    statObserver.observe(element);
+});
+
+
+(() => {
+    const typingElement = document.getElementById("typingText");
+
+    if (!typingElement) return;
+
+    const words = [
+        "با ایده‌های شما",
+        "با فناوری مدرن",
+        "با خلاقیت دیجیتال",
+        "با AREFXON AI"
+    ];
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reducedMotion) {
+        typingElement.textContent = words[0];
+        return;
+    }
+
+    let wordIndex = 0;
+    let charIndex = words[0].length;
+    let deleting = true;
+
+    function typeEffect() {
+        const currentWord = words[wordIndex];
+
+        if (deleting) {
+            charIndex--;
+        } else {
+            charIndex++;
+        }
+
+        typingElement.textContent =
+            currentWord.substring(0, charIndex);
+
+        let delay = deleting ? 55 : 95;
+
+        if (!deleting && charIndex === currentWord.length) {
+            deleting = true;
+            delay = 1600;
+        } else if (deleting && charIndex === 0) {
+            deleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+            delay = 350;
+        }
+
+        setTimeout(typeEffect, delay);
+    }
+
+    setTimeout(typeEffect, 1600);
+})();
+</script>
+
+</body>
+</html>
